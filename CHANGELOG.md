@@ -1,5 +1,9 @@
 # Release notes
 
+## Literature discovery
+
+- Add optional Exa search with unverified results, an offline demo and synthetic response tests.
+
 ## Initial public version
 
 - Project annotations through supplied span mappings and validate configurable identifiers.

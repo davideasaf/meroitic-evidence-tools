@@ -22,6 +22,24 @@ The demo searches for **boat** in two fictional English readings.
 
 Both matches occupy positions [2, 6). The uncertain letter occupies [4, 5). These offsets count Unicode code points, starting at zero and excluding the end position. The absence of a mark in B does not establish certainty. Two search hits also do not establish two independent witnesses.
 
+## Discover literature with Exa
+
+Try the [discovery module](packages/evidence/discover.py) offline with fictional records. No key or network is needed.
+
+```sh
+python3 -m packages.evidence.discover --demo
+```
+
+For live discovery, set `EXA_API_KEY` in your environment. Keep credentials out of command arguments and source files. This command makes one [Exa Search](https://exa.ai/docs/reference/search) request and may consume credits.
+
+```sh
+python3 -m packages.evidence.discover --live "Meroitic verbal morphology" --limit 5
+```
+
+The query asks for scholarly publications on the supplied topic. The result limit defaults to five and accepts 1–10. Use public topics only. The tool reads no local research records, follows no result links and never updates a catalog.
+
+The JSON output marks every candidate `unverified`. Missing metadata stays null. Identical URLs appear once, but different URLs may refer to the same work. Check authorship, publication date, relevance, reuse rights and the exact page supporting a claim before treating a result as evidence.
+
 ## What the code does
 
 - [Validation](packages/evidence/validation.py) checks record structure, provenance, and reading integrity.
